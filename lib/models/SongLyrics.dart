@@ -1,16 +1,25 @@
-// lib/models/LyricLine.dart
+// lib/models/SongLyrics.dart
 class LyricLine {
   final String text;
-  final Duration start; // 使用 Duration 类型更方便处理时间
+  final Duration start;
 
   LyricLine({required this.text, required this.start});
 
   factory LyricLine.fromJson(Map<String, dynamic> json) {
+    // 安全地处理 'Start' 字段：
+    // 使用 as int? 允许它为 null。
+    // 然后使用 ?? 0 如果 rawStart 是 null，就用 0 作为默认值，这样就不会报错。
+    final int? rawStart = json['Start'] as int?;
+    final int startMicroseconds = (rawStart ?? 0) ~/ 10;
+
+    // 安全地处理 'Text' 字段：
+    // 使用 as String? 允许它为 null。
+    // 然后使用 ?? '' 如果 textContentRaw 是 null，就用空字符串 '' 作为默认值。
+    final String textContent = (json['Text'] as String?) ?? '';
+
     return LyricLine(
-      text: json['Text'] as String,
-      // Jellyfin 的 Start 时间是 100 纳秒为单位，需要转换为 Duration
-      // 100 纳秒 = 0.1 微秒
-      start: Duration(microseconds: (json['Start'] as int) ~/ 10),
+      text: textContent,
+      start: Duration(microseconds: startMicroseconds),
     );
   }
 }

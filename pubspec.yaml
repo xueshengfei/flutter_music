@@ -35,6 +35,9 @@ dependencies:
   dio: ^5.0.0
   # just_audio: ^0.8.0
   #  just_audio_ohos: 1.0.0
+  rxdart: ^0.27.7
+  just_audio_mpv: ^0.1.6
+  just_audio_windows: ^0.2.0
 
   just_audio_ohos:
     git:

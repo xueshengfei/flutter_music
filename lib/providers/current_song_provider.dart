@@ -1,3 +1,4 @@
+// lib/providers/current_song_provider.dart
 import 'package:flutter/material.dart';
 import 'package:just_audio_ohos/just_audio_ohos.dart';
 import 'package:ohos_music/models/SongItem.dart';
@@ -68,15 +69,18 @@ class CurrentSongProvider with ChangeNotifier {
         print("成功获取到媒体URL: $mediaUrl");
         await _audioPlayer.setUrl(mediaUrl);
         _audioPlayer.play();
-        notifyListeners();
+        // notifyListeners(); // 播放成功后立即通知一次，以更新播放器状态和UI
       } else {
         print("错误: 无法为歌曲 '${songItem.name}' 获取有效的播放URL。");
         _currentPlayingSongItem = null;
-        notifyListeners();
+        // notifyListeners(); // 如果播放失败也通知，更新UI
       }
     } catch (e) {
       print("获取播放链接或播放歌曲 '${songItem.name}' 时出错: $e");
       _currentPlayingSongItem = null;
+      // notifyListeners(); // 如果播放失败也通知，更新UI
+    } finally {
+      // 无论成功失败，都通知一次，确保 UI 反映最新状态
       notifyListeners();
     }
   }
@@ -111,14 +115,21 @@ class CurrentSongProvider with ChangeNotifier {
         print("歌曲播放完成！");
         stopSong();
       }
+      // 只有当 playerState 发生变化时才通知监听者，避免过度刷新
+      // 这里保留 notifyListeners() 是因为 playerStateStream 包含了 playing 状态，
+      // 用于 NowPlayingPage 的播放/暂停按钮更新。
       notifyListeners();
     });
 
-    _audioPlayer.positionStream.listen((position) {
-      notifyListeners(); // 监听位置变化以更新歌词界面（如果有的话）
-    });
+    // 移除这里对 positionStream 的 notifyListeners() 调用
+    // 因为 LyricsContent 已经直接监听 audioPlayer.positionStream 了
+    // _audioPlayer.positionStream.listen((position) {
+    //   notifyListeners();
+    // });
 
     _audioPlayer.durationStream.listen((duration) {
+      // durationStream 的变化相对较少，可以保留 notifyListeners()
+      // 用于更新 NowPlayingPage 中的总时长显示。
       notifyListeners();
     });
   }

@@ -27,9 +27,10 @@ class SongApi{
   static Future<List<LyricLine>> getSongLyrics(String songId) async {
     try {
       // 假设歌词 API 接口是 /Items/{songId}/Lyrics
-      final response = await DioClient.getDio2().get("/Items/$songId/Lyrics");
+      final response = await DioClient.getDio2().get("/Audio/$songId/Lyrics");
       // 检查返回数据结构，根据您的示例，歌词在一个名为 "Lyrics" 的列表中
       final List<dynamic> lyricsJson = response.data['Lyrics'] as List<dynamic>;
+      print("原始歌词响应数据: ${response.data}"); // <<< 添加这行
       return lyricsJson.map((json) => LyricLine.fromJson(json)).toList();
     } catch (e) {
       print("获取歌曲 $songId 歌词失败: $e");

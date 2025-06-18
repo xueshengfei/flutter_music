@@ -39,8 +39,8 @@ class DioClient {
     );
 
     _dio2.options.baseUrl = ApiConstants.JELLYFIN_BASE_URL;
-    _dio2.options.connectTimeout = const Duration(seconds: 5);
-    _dio2.options.receiveTimeout = const Duration(seconds: 3);
+    _dio2.options.connectTimeout = const Duration(seconds: 10);
+    _dio2.options.receiveTimeout = const Duration(seconds: 10);
     _dio2.options.headers = {
       'Content-Type': 'application/json',
       'X-Emby-Token': ApiConstants.Token, // 确保 ApiConstants.Token 有值
