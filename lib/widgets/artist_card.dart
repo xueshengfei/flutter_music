@@ -1,6 +1,7 @@
 // 文件路径: lib/widgets/album_card.dart
 
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:ohos_music/Response/ArtistResponse.dart';
 import 'package:ohos_music/constants/ApiConstants.dart'; // 确保 API 常量导入路径正确
 import 'package:ohos_music/models/ArtistDetailItem.dart';
@@ -32,11 +33,8 @@ class ArtistCard extends StatelessWidget {
           // *** 关键修改在这里 ***
           // 确保 artist 不为 null 且是 ArtistItem 类型
           if (artist != null) {
-            Navigator.pushNamed(
-              context,
-              AppRoutes.artistDetailPage,
-              arguments: artist, // 将当前的 artist 对象作为参数传递
-            );
+            // 传递参数
+            Get.toNamed(AppRoutes.artistDetailPage,arguments:artist);
           }
         },
         child: Column(

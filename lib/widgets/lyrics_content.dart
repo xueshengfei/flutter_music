@@ -1,10 +1,6 @@
+// lib/widgets/lyrics_content.dart
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../models/SongLyrics.dart';
-import '../providers/current_song_provider.dart';
-
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:get/get.dart'; // 导入 GetX 库
 import '../models/SongLyrics.dart';
 import '../providers/current_song_provider.dart';
 
@@ -16,13 +12,16 @@ class LyricsContent extends StatefulWidget {
 }
 
 class _LyricsContentState extends State<LyricsContent> {
+  // GetX: 通过 Get.find() 获取已注册的 CurrentSongProvider 实例
+  final CurrentSongProvider currentSongProvider = Get.find<CurrentSongProvider>();
+
   final ScrollController _scrollController = ScrollController();
   List<LyricLine> _lyrics = [];
   Duration _currentPosition = Duration.zero;
   int _currentLineIndex = 0;
   bool _isUserScrolling = false;
 
-  // 样式配置（完全匹配截图）
+  // 样式配置
   static const double _highlightSize = 20.0;
   static const double _normalSize = 16.0;
   static const double _lineHeight = 42.0;
@@ -36,11 +35,13 @@ class _LyricsContentState extends State<LyricsContent> {
     _scrollController.addListener(_handleScroll);
   }
 
+  // 异步加载歌词，并设置音频播放位置监听
   Future<void> _loadLyrics() async {
-    final provider = Provider.of<CurrentSongProvider>(context, listen: false);
-    _lyrics = await provider.getLyricsForCurrentSong();
+    // GetX: 直接调用控制器的方法来获取歌词
+    _lyrics = await currentSongProvider.getLyricsForCurrentSong();
 
-    provider.audioPlayer.positionStream.listen((position) {
+    // GetX: 使用控制器中的 audioPlayer 实例来监听播放位置流
+    currentSongProvider.audioPlayer.positionStream.listen((position) {
       if (!mounted) return;
 
       setState(() {
@@ -78,22 +79,24 @@ class _LyricsContentState extends State<LyricsContent> {
 
     if ((_scrollController.offset - targetOffset).abs() > 5) {
       _scrollController.animateTo(
-        targetOffset,
+        targetOffset.clamp(0.0, _scrollController.position.maxScrollExtent),
         duration: const Duration(milliseconds: 400),
         curve: Curves.easeOut,
       );
     }
   }
 
-  // 新增：点击歌词跳转功能
+  // 点击歌词跳转功能
   void _seekToLyric(LyricLine lyric) {
-    final provider = Provider.of<CurrentSongProvider>(context, listen: false);
-    provider.audioPlayer.seek(lyric.start);
+    // GetX: 直接使用控制器中的 audioPlayer 实例
+    currentSongProvider.audioPlayer.seek(lyric.start);
     setState(() => _currentPosition = lyric.start);
   }
 
   @override
   Widget build(BuildContext context) {
+    // 这里没有使用 GetX 的 Obx 或 GetBuilder，
+    // 因为状态更新已经通过 initState 中的 stream.listen 和 setState() 处理。
     if (_lyrics.isEmpty) {
       return const Center(
         child: Text('加载歌词中...',
@@ -121,7 +124,7 @@ class _LyricsContentState extends State<LyricsContent> {
                 return const SizedBox.shrink();
               }
 
-              return GestureDetector(  // 包裹可点击区域
+              return GestureDetector(
                 onTap: () => _seekToLyric(lyric),
                 child: SizedBox(
                   height: _lineHeight,

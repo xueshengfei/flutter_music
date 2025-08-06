@@ -1,65 +1,64 @@
 // lib/providers/current_song_provider.dart
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // 保持导入，但不再用于 ChangeNotifier
+import 'package:get/get.dart'; // 导入 GetX
 import 'package:just_audio_ohos/just_audio_ohos.dart';
 import 'package:ohos_music/models/SongItem.dart';
-
 import '../models/SongLyrics.dart';
-import '../services/song_api.dart'; // 导入 LyricLine
+import '../services/song_api.dart';
 
-class CurrentSongProvider with ChangeNotifier {
+// 将 with ChangeNotifier 替换为 extends GetxController
+class CurrentSongProvider extends GetxController {
   final AudioPlayer _audioPlayer = AudioPlayer();
-  SongItem? _currentPlayingSongItem;
-  // 新增：用于缓存当前歌曲的歌词
+  // 使用 .obs 使变量成为响应式状态
+  final Rxn<SongItem> _currentPlayingSongItem = Rxn<SongItem>();
   List<LyricLine>? _currentSongLyrics;
-  String? _cachedLyricsSongId; // 记录当前缓存歌词对应的歌曲ID
+  String? _cachedLyricsSongId;
 
+  // 响应式变量的 Getter
   AudioPlayer get audioPlayer => _audioPlayer;
-  SongItem? get currentPlayingSongItem => _currentPlayingSongItem;
+  SongItem? get currentPlayingSongItem => _currentPlayingSongItem.value;
 
-  CurrentSongProvider() {
+  // 使用 onInit 生命周期方法替代构造函数中的监听初始化
+  @override
+  void onInit() {
     _initPlayerListeners();
+    super.onInit();
   }
 
   // 获取当前播放歌曲的歌词
-  // 如果歌词已缓存且歌曲未变，直接返回缓存；否则从 API 获取
   Future<List<LyricLine>> getLyricsForCurrentSong() async {
-    final songId = _currentPlayingSongItem?.id;
+    final songId = _currentPlayingSongItem.value?.id;
     if (songId == null) {
-      return []; // 没有歌曲播放，返回空列表
+      return [];
     }
-
-    // 如果歌词已缓存且是当前歌曲的歌词，直接返回缓存
     if (_currentSongLyrics != null && _cachedLyricsSongId == songId) {
       return _currentSongLyrics!;
     }
-
-    // 否则，从 API 获取歌词并缓存
     try {
       _currentSongLyrics = await SongApi.getSongLyrics(songId);
       _cachedLyricsSongId = songId;
       return _currentSongLyrics!;
     } catch (e) {
       print("从 CurrentSongProvider 获取歌词失败: $e");
-      _currentSongLyrics = []; // 获取失败则清空缓存
+      _currentSongLyrics = [];
       _cachedLyricsSongId = null;
       return [];
     }
   }
 
-  /// 播放歌曲，直接根据 [SongItem] 的 ID 获取播放链接。
   Future<void> playSong(SongItem songItem) async {
-    // 如果是同一首歌，并且当前正在播放，则无需重新播放
-    if (_currentPlayingSongItem?.id == songItem.id) {
+    if (_currentPlayingSongItem.value?.id == songItem.id) {
       if (!_audioPlayer.playing) {
-        _audioPlayer.play(); // 如果是同一首但暂停了，则继续播放
+        _audioPlayer.play();
       }
-      return; // 无需重新获取或设置
+      return;
     }
 
-    _currentPlayingSongItem = songItem; // 保存当前播放的简化歌曲信息
-    _currentSongLyrics = null; // 切换歌曲时清空歌词缓存
-    _cachedLyricsSongId = null; // 清空缓存ID
-    notifyListeners(); // 通知UI当前歌曲已更新（例如，歌曲名称变化）
+    _currentPlayingSongItem.value = songItem;
+    _currentSongLyrics = null;
+    _cachedLyricsSongId = null;
+    // 响应式变量的更新会自动触发 UI 刷新，无需手动调用 notifyListeners()。
+    // 这就是 GetX 响应式状态管理的核心优势。
 
     try {
       print("正在为歌曲 '${songItem.name}' (ID: ${songItem.id}) 获取播放链接...");
@@ -69,44 +68,34 @@ class CurrentSongProvider with ChangeNotifier {
         print("成功获取到媒体URL: $mediaUrl");
         await _audioPlayer.setUrl(mediaUrl);
         _audioPlayer.play();
-        // notifyListeners(); // 播放成功后立即通知一次，以更新播放器状态和UI
       } else {
         print("错误: 无法为歌曲 '${songItem.name}' 获取有效的播放URL。");
-        _currentPlayingSongItem = null;
-        // notifyListeners(); // 如果播放失败也通知，更新UI
+        _currentPlayingSongItem.value = null;
       }
     } catch (e) {
       print("获取播放链接或播放歌曲 '${songItem.name}' 时出错: $e");
-      _currentPlayingSongItem = null;
-      // notifyListeners(); // 如果播放失败也通知，更新UI
-    } finally {
-      // 无论成功失败，都通知一次，确保 UI 反映最新状态
-      notifyListeners();
+      _currentPlayingSongItem.value = null;
     }
   }
 
-  // 暂停播放
   void pauseSong() {
     _audioPlayer.pause();
-    notifyListeners();
+    // GetX 状态管理中，对于非 .obs 变量，我们需要手动调用 update() 来触发 UI 刷新
+    update();
   }
 
-  // 恢复播放
   void resumeSong() {
     _audioPlayer.play();
-    notifyListeners();
+    update();
   }
 
-  // 停止播放并清空当前歌曲
   void stopSong() {
     _audioPlayer.stop();
-    _currentPlayingSongItem = null;
-    _currentSongLyrics = null; // 停止播放时也清空歌词缓存
+    _currentPlayingSongItem.value = null;
+    _currentSongLyrics = null;
     _cachedLyricsSongId = null;
-    notifyListeners();
   }
 
-  // 播放器状态监听
   void _initPlayerListeners() {
     _audioPlayer.playerStateStream.listen((playerState) {
       final processingState = playerState.processingState;
@@ -115,28 +104,19 @@ class CurrentSongProvider with ChangeNotifier {
         print("歌曲播放完成！");
         stopSong();
       }
-      // 只有当 playerState 发生变化时才通知监听者，避免过度刷新
-      // 这里保留 notifyListeners() 是因为 playerStateStream 包含了 playing 状态，
-      // 用于 NowPlayingPage 的播放/暂停按钮更新。
-      notifyListeners();
+      // 对于 _audioPlayer 状态的变更，如果需要在 UI 中响应，
+      // 我们需要调用 update() 或者将相关状态也定义为响应式变量。
+      update();
     });
 
-    // 移除这里对 positionStream 的 notifyListeners() 调用
-    // 因为 LyricsContent 已经直接监听 audioPlayer.positionStream 了
-    // _audioPlayer.positionStream.listen((position) {
-    //   notifyListeners();
-    // });
-
     _audioPlayer.durationStream.listen((duration) {
-      // durationStream 的变化相对较少，可以保留 notifyListeners()
-      // 用于更新 NowPlayingPage 中的总时长显示。
-      notifyListeners();
+      update();
     });
   }
 
   @override
-  void dispose() {
+  void onClose() {
     _audioPlayer.dispose();
-    super.dispose();
+    super.onClose();
   }
 }

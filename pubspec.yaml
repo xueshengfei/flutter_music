@@ -31,6 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   provider: ^6.1.5
+  get: ^4.6.5
   cupertino_icons: ^1.0.6
   dio: ^5.0.0
   # just_audio: ^0.8.0
