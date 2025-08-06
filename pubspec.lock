@@ -156,11 +156,9 @@ packages:
   just_audio_ohos:
     dependency: "direct main"
     description:
-      path: "just_audio/ohos"
-      ref: HEAD
-      resolved-ref: a6cef3dcfff5e1971321fe29b4c9f280b77a2446
-      url: "https://gitcode.com/openharmony-sig/fluttertpc_just_audio"
-    source: git
+      path: "plugins/just_audio_ohos"
+      relative: true
+    source: path
     version: "1.0.0"
   just_audio_platform_interface:
     dependency: transitive

@@ -6,6 +6,7 @@ import 'app/route.dart';
 
 void main() {
   DioClient.init();
+
   runApp(MyApp());
 }
 

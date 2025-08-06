@@ -2,9 +2,9 @@ class ApiConstants {
   // 使用 static const 声明常量
   static const String appName = 'MyMusicApp';
   static const String Token = "fbb73e1ab5d8450f843f67112cb3240a";
-  //static  const String baseIPV4= "localhost";
-  static  const String baseIPV4= "192.168.193.15";
-  static  const String localhost= "localhost";
+//  static  const String baseIPV4= "localhost";
+  static  const String baseIPV4= "192.168.0.14";
+//  static  const String localhost= "localhost";
   static  const String  JELLYFIN_BASE_URL= "http://" + ApiConstants.baseIPV4 + ":8096";
   static  const String  JELLYFIN_API_KEY  = "fbb73e1ab5d8450f843f67112cb3240a";
   static  const  String  userId = "19d9252be27443bb9aa6ec15d40b40e0";
