@@ -13,3 +13,5 @@ class CommonConstants {
 
   static const List<String> supportedLanguages = ['en', 'zh', 'es'];
 }
+
+enum RvcOperation { modelChange, inference }

@@ -190,6 +190,21 @@ class _NowPlayingPageState extends State<NowPlayingPage> with SingleTickerProvid
                       print('点击收藏按钮');
                     },
                   ),
+                   ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),
+                      textStyle: TextStyle(fontSize: 20),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                    onPressed: () {
+                      Get.toNamed('/aiSing'); // 使用GetX跳转到AI翻唱页面
+                    },
+
+                    child: Text('AI翻唱'),
+                  ),
+
                   IconButton(
                     icon: const Icon(Icons.replay_10, size: 40),
                     color: Colors.blue,

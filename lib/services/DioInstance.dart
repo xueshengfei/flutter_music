@@ -7,6 +7,7 @@ class DioClient {
   // 将 _dio1 设置为 private，并通过 getter 暴露
   static final Dio _dio1 = Dio();
   static final Dio _dio2 = Dio();
+  static final Dio _rvcDio = Dio();
   // 私有构造函数，防止外部实例化
   DioClient._();
 
@@ -62,11 +63,19 @@ class DioClient {
         },
       ),
     );
+
+    _rvcDio.options.baseUrl =ApiConstants.RVC_URL;
+    _dio2.options.connectTimeout = const Duration(seconds: 10);
+    _dio2.options.receiveTimeout = const Duration(seconds: 10);
   }
 
   // 获取 Dio 实例的 getter
   static Dio get dio1 => _dio1;
   static Dio getDio2(){
     return _dio2;
+}
+
+static Dio getRvcDio(){
+    return _rvcDio;
 }
 }

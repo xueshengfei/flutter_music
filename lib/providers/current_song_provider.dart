@@ -39,7 +39,7 @@ class CurrentSongProvider extends GetxController {
       _cachedLyricsSongId = songId;
       return _currentSongLyrics!;
     } catch (e) {
-      print("从 CurrentSongProvider 获取歌词失败: $e");
+      print(" 从CurrentSongProvider 获取歌词失败: $e");
       _currentSongLyrics = [];
       _cachedLyricsSongId = null;
       return [];

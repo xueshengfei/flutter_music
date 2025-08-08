@@ -5,7 +5,9 @@ class ApiConstants {
 //  static  const String baseIPV4= "localhost";
   static  const String baseIPV4= "192.168.0.14";
 //  static  const String localhost= "localhost";
+  static const String RVC_POST ="9527";
   static  const String  JELLYFIN_BASE_URL= "http://" + ApiConstants.baseIPV4 + ":8096";
+  static  const String  RVC_URL= "http://" + ApiConstants.baseIPV4 + ":" +ApiConstants.RVC_POST;
   static  const String  JELLYFIN_API_KEY  = "fbb73e1ab5d8450f843f67112cb3240a";
   static  const  String  userId = "19d9252be27443bb9aa6ec15d40b40e0";
   static const String baseUrl = JELLYFIN_BASE_URL +'/Users/' +userId;
