@@ -1,7 +1,5 @@
 import 'UserData.dart';
 
-
-
 class BaseItem {
   final String name;
   final String serverId;
@@ -68,6 +66,26 @@ class BaseItem {
       // 同样地，为 PrimaryImageAspectRatio 提供健壮的解析
       primaryImageAspectRatio: (json['PrimaryImageAspectRatio'] as num?)?.toDouble(),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'Name': name,
+      'ServerId': serverId,
+      'Id': id,
+      'ChannelId': channelId,
+      'IsFolder': isFolder,
+      'Type': type,
+      'CollectionType': collectionType,
+      'ImageTags': imageTags,
+      'BackdropImageTags': backdropImageTags,
+      'ImageBlurHashes': imageBlurHashes?.map((key, innerMap) =>
+          MapEntry(key, Map<String, String>.from(innerMap))),
+      'LocationType': locationType,
+      'MediaType': mediaType,
+      'UserData': userData?.toJson(),
+      'PrimaryImageAspectRatio': primaryImageAspectRatio,
+    };
   }
 }
 

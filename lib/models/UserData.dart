@@ -1,4 +1,4 @@
-class UserData {
+ class UserData {
   final int playbackPositionTicks;
   final int playCount;
   final bool isFavorite;

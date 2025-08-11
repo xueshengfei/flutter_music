@@ -2,7 +2,7 @@ class RvcModel {
   // 推理音色 (Inference timbre)
   String modelChoose;
   // 变调 (Pitch shift)
-  double vcTransform;
+  int vcTransform;
   // 输入待处理音频文件路径(默认是正确格式示例) (Input audio file path (default is a correct format example))
   String filePath;
   // 选择音高提取算法,输入歌声可用pm提速,harvest低音好但巨慢无比,crepe效果好但吃GPU,rmvpe效果最好且微吃GPU
@@ -27,7 +27,7 @@ class RvcModel {
 
   RvcModel({
     this.modelChoose = '',
-    this.vcTransform = 0.0,
+    this.vcTransform = 0,
     this.filePath = 'E:\\AI play\\UVR5_outPut\\1_知我（和青山&nbsp;奏江河）-安恒_(Vocals).mp3',
     this.f0Method = 'rmvpe',
     this.resampleSr = 0,

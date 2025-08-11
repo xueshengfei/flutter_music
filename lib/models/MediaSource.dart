@@ -1,34 +1,37 @@
 import 'MediaStream.dart';
 
 class MediaSource {
-  final String protocol;
-  final String id;
-  final String path;
-  final String type;
-  final String container;
-  final int size;
-  final String name;
-  final bool isRemote;
-  final String eTag;
-  final int runTimeTicks;
-  final bool readAtNativeFramerate;
-  final bool ignoreDts;
-  final bool ignoreIndex;
-  final bool genPtsInput;
-  final bool supportsTranscoding;
-  final bool supportsDirectStream;
-  final bool supportsDirectPlay;
-  final bool isInfiniteStream;
-  final bool requiresOpening;
-  final bool requiresClosing;
-  final bool requiresLooping;
-  final bool supportsProbing;
-  final List<MediaStream> mediaStreams;
-  final List<dynamic> mediaAttachments;
-  final List<dynamic> formats;
-  final int bitrate;
-  final Map<String, dynamic> requiredHttpHeaders;
-  final int? defaultAudioStreamIndex;
+  final String protocol; // 媒体源协议类型 (File/Https)
+  final String id; // 唯一标识符
+  final String path; // 文件系统路径或URL
+  final String type; // 媒体源类型 (Default/LiveTV)
+  final String container; // 容器格式 (wav/mp4等)
+  final int size; // 文件大小（字节）
+  final String name; // 显示名称
+  final bool isRemote; // 是否为远程资源
+  final String eTag; // 内容校验标识
+  final int? runTimeTicks; // 媒体时长（100纳秒为单位）
+  final bool readAtNativeFramerate; // 是否按原生帧率读取
+  final bool ignoreDts; // 是否忽略DTS时间戳
+  final bool ignoreIndex; // 是否忽略索引
+  final bool genPtsInput; // 是否生成PTS输入
+  final bool supportsTranscoding; // 是否支持转码
+  final bool supportsDirectStream; // 是否支持直接串流
+  final bool supportsDirectPlay; // 是否支持直接播放
+  final bool isInfiniteStream; // 是否为无限流（直播流）
+  final bool requiresOpening; // 是否需要特殊开启处理
+  final bool requiresClosing; // 是否需要特殊关闭处理
+  final bool requiresLooping; // 是否需要循环播放
+  final bool supportsProbing; // 是否支持媒体探测
+  final List<MediaStream> mediaStreams; // 媒体流列表
+  final List<dynamic> mediaAttachments; // 媒体附件列表
+  final List<dynamic> formats; // 支持格式列表
+  final int bitrate; // 总比特率（bps）
+  final Map<String, dynamic> requiredHttpHeaders; // 所需HTTP头
+  final String? transcodingSubProtocol; // 转码子协议（新增字段）
+  final int? defaultAudioStreamIndex; // 默认音轨索引
+  final bool hasSegments; // 是否分段媒体（新增字段）
+  final bool useMostCompatibleTranscodingProfile; // 使用兼容性最佳配置（新增字段）
 
   MediaSource({
     required this.protocol,
@@ -58,7 +61,10 @@ class MediaSource {
     required this.formats,
     required this.bitrate,
     required this.requiredHttpHeaders,
+    this.transcodingSubProtocol,
     this.defaultAudioStreamIndex,
+    required this.hasSegments,  // 新增字段
+    required this.useMostCompatibleTranscodingProfile,  // 新增字段
   });
 
   factory MediaSource.fromJson(Map<String, dynamic> json) {
@@ -90,9 +96,11 @@ class MediaSource {
       mediaAttachments: List<dynamic>.from(json['MediaAttachments']),
       formats: List<dynamic>.from(json['Formats']),
       bitrate: json['Bitrate'],
-      requiredHttpHeaders:
-      Map<String, dynamic>.from(json['RequiredHttpHeaders']),
+      requiredHttpHeaders: Map<String, dynamic>.from(json['RequiredHttpHeaders']),
+      transcodingSubProtocol: json['TranscodingSubProtocol'],
       defaultAudioStreamIndex: json['DefaultAudioStreamIndex'],
+      hasSegments: json['HasSegments'] ?? false,  // 新增字段
+      useMostCompatibleTranscodingProfile: json['UseMostCompatibleTranscodingProfile'] ?? false,  // 新增字段
     );
   }
 
@@ -125,7 +133,10 @@ class MediaSource {
       'Formats': formats,
       'Bitrate': bitrate,
       'RequiredHttpHeaders': requiredHttpHeaders,
+      'TranscodingSubProtocol': transcodingSubProtocol,
       'DefaultAudioStreamIndex': defaultAudioStreamIndex,
+      'HasSegments': hasSegments,  // 新增字段
+      'UseMostCompatibleTranscodingProfile': useMostCompatibleTranscodingProfile,  // 新增字段
     };
   }
 }

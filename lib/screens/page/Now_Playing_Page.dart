@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // 导入 GetX 库
@@ -5,6 +6,8 @@ import 'package:just_audio_ohos/just_audio_ohos.dart';
 import 'package:ohos_music/constants/ApiConstants.dart';
 import 'package:ohos_music/models/SongItem.dart';
 import 'package:ohos_music/providers/current_song_provider.dart';
+import 'package:ohos_music/services/Jellyfin_api.dart';
+import 'package:ohos_music/services/song_api.dart';
 import 'package:ohos_music/widgets/seek_bar.dart';
 import 'package:rxdart/rxdart.dart' as rxdart; // <--- 添加别名
 import 'package:ohos_music/widgets/lyrics_content.dart';
@@ -198,10 +201,25 @@ class _NowPlayingPageState extends State<NowPlayingPage> with SingleTickerProvid
                         borderRadius: BorderRadius.circular(20),
                       ),
                     ),
-                    onPressed: () {
-                      Get.toNamed('/aiSing'); // 使用GetX跳转到AI翻唱页面
-                    },
+                     onPressed: ()
+                      {
 
+                      final songPath = currentSong.mediaSources?[0].path;
+                      print("songPath:"+songPath!);
+                       // 2. 检查路径是否存在
+                       if (songPath != null) {
+                         // 如果路径存在，则跳转
+                         Get.toNamed('/aiSing', arguments: songPath);
+                       } else {
+                         // 如果路径不存在，给用户一个提示
+                         Get.snackbar(
+                           '操作失败',
+                           '无法获取歌曲文件路径，无法进行AI翻唱',
+                           snackPosition: SnackPosition.BOTTOM,
+                         );
+                       }
+                       print(jsonEncode(currentSong));
+                     },
                     child: Text('AI翻唱'),
                   ),
 

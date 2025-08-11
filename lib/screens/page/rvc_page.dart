@@ -1,50 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:provider/provider.dart';
+import '../../providers/current_song_provider.dart';
 import '../../viewModel/RvcViewModel.dart';
+import '../../widgets/MusicPlaybackCard.dart';
 
-
-// 一个自定义音频播放器小部件的占位符。
-// 请用您的实际实现替换它。
-class MusicSample extends StatelessWidget {
-  final String url;
-  const MusicSample({Key? key, required this.url}) : super(key: key);
-
-  @override
-  Widget build(BuildContext context) {
-    // 这是一个占位符。您将在此处实现您的音频播放器UI。
-    // 例如，使用像 just_audio 或 audioplayers 这样的包。
-    return Card(
-      elevation: 2,
-      margin: const EdgeInsets.symmetric(vertical: 16.0),
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            const Text('音频播放器', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 8),
-            Text('播放地址: $url', style: const TextStyle(fontSize: 12)),
-            const SizedBox(height: 8),
-            const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.play_arrow, size: 32),
-                SizedBox(width: 16),
-                Expanded(
-                  child: LinearProgressIndicator(value: 0.3), // 示例进度
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 
 // 歌声转换屏幕的根组件，是一个无状态组件。
 class RVCPage extends StatelessWidget {
-  const RVCPage({Key? key}) : super(key: key);
+  final  String  path;
+  const RVCPage({Key? key, required this.path}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -52,14 +20,15 @@ class RVCPage extends StatelessWidget {
     // 这是状态管理的入口点。
     return ChangeNotifierProvider(
       create: (_) => RvcViewModel(),
-      child: const _SingConvertView(),
+      child:  _SingConvertView(audioPath: path),
     );
   }
 }
 
 // 实际的视图实现，是一个有状态组件，以便管理生命周期。
 class _SingConvertView extends StatefulWidget {
-  const _SingConvertView({Key? key}) : super(key: key);
+   final String audioPath;
+  const _SingConvertView({Key? key,required this.audioPath}) : super(key: key);
 
   @override
   _SingConvertViewState createState() => _SingConvertViewState();
@@ -69,8 +38,12 @@ class _SingConvertView extends StatefulWidget {
 class _SingConvertViewState extends State<_SingConvertView> {
   // 为演示目的硬编码的音频文件路径。
   // 在实际应用中，您应该使用文件选择器来让用户选择文件。
-  final String _audioFile = "E:\\Media\\music_all\\music\\周杰伦\\叶惠美\\你听得到.flac";
 
+ // final String _audioFile = "E:\\Media\\music_all\\music\\周杰伦\\叶惠美\\你听得到.flac";
+  final CurrentSongProvider currentSongProvider = Get.find<CurrentSongProvider>();
+  String formatFilePath(String path) {
+    return path.replaceAll(r'\', r'\\');
+  }
   @override
   void initState() {
     super.initState();
@@ -78,7 +51,10 @@ class _SingConvertViewState extends State<_SingConvertView> {
     // 我们使用 addPostFrameCallback 来确保 context 在此时可用，避免在 build 方法执行前调用 Provider。
     WidgetsBinding.instance.addPostFrameCallback((_) {
       Provider.of<RvcViewModel>(context, listen: false).initModelList();
+
     });
+
+
   }
 
   @override
@@ -93,24 +69,26 @@ class _SingConvertViewState extends State<_SingConvertView> {
             backgroundColor: Colors.deepPurple.shade50,
             elevation: 1,
           ),
-          // 使用 SingleChildScrollView 防止内容溢出屏幕
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildModelSelector(context, viewModel),
-                  const SizedBox(height: 20),
-                  _buildParameterControls(context, viewModel),
-                  const SizedBox(height: 30),
-                  _buildActionButtons(context, viewModel),
-                  const SizedBox(height: 20),
-                  _buildAudioPlayer(context, viewModel),
-                ],
-              ),
-            ),
-          ),
+          //
+          body: ListView(
+        padding: const EdgeInsets.all(20.0),
+        children: [
+        _buildModelSelector(context, viewModel),
+        const SizedBox(height: 20),
+        _buildParameterControls(context, viewModel),
+        const SizedBox(height: 30),
+        _buildActionButtons(context, viewModel),
+        const SizedBox(height: 20),
+        ],
+        ),
+            bottomSheet:
+            Obx(() {
+              final song = currentSongProvider.currentPlayingSongItem;
+              return song != null
+                  ? const MusicPlaybackCard() // 只有当有歌曲时才显示卡片
+                  : const SizedBox.shrink(); // 没有歌曲时，显示一个空的 widget
+            })
+
         );
       },
     );
@@ -253,7 +231,7 @@ class _SingConvertViewState extends State<_SingConvertView> {
           onPressed: viewModel.isLoading
               ? null
               : () {
-            viewModel.startProcessing(_audioFile);
+            viewModel.startProcessing(formatFilePath(widget.audioPath));
           },
           // 根据是否正在加载显示不同的按钮内容
           child: viewModel.isLoading
@@ -290,17 +268,5 @@ class _SingConvertViewState extends State<_SingConvertView> {
     );
   }
 
-  /// 构建音频播放器UI占位符。
-  /// 仅当有可用的 `completedAudio` URL时，此小部件才会显示。
-  Widget _buildAudioPlayer(BuildContext context, RvcViewModel viewModel) {
-    // 检查 completedAudio URL 是否可用且不为空
-    if (viewModel.completedAudio.isNotEmpty) {
-      // 这是您的音频播放器占位符。
-      // 当 viewModel.completedAudio 获得一个值时，此小部件将被构建。
-      return MusicSample(url: viewModel.completedAudio);
-    } else {
-      // 如果没有音频URL，则返回一个空的容器。
-      return const SizedBox.shrink();
-    }
-  }
+
 }

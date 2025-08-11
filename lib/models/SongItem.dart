@@ -96,4 +96,46 @@ class SongItem extends BaseItem {
       albumArtists: json['AlbumArtists'] != null ? (json['AlbumArtists'] as List).map((item) => ArtistData.fromJson(item as Map<String, dynamic>)).toList() : null,
     );
   }
+  @override
+  Map<String, dynamic> toJson() {
+    // 先获取 BaseItem 的 JSON 数据
+    final baseJson = {
+      'Name': name,
+      'ServerId': serverId,
+      'Id': id,
+      'ChannelId': channelId,
+      'IsFolder': isFolder,
+      'Type': type,
+      'CollectionType': collectionType,
+      'ImageTags': imageTags,
+      'BackdropImageTags': backdropImageTags,
+      'ImageBlurHashes': imageBlurHashes,
+      'LocationType': locationType,
+      'MediaType': mediaType,
+      'UserData': userData?.toJson(),
+      'PrimaryImageAspectRatio': primaryImageAspectRatio,
+    };
+
+    // 添加 SongItem 特有的字段
+    final songJson = {
+      'DateCreated': dateCreated?.toIso8601String(),
+      'SortName': sortName,
+      'PremiereDate': premiereDate?.toIso8601String(),
+      'MediaSources': mediaSources?.map((source) => source.toJson()).toList(),
+      'RunTimeTicks': runTimeTicks,
+      'ProductionYear': productionYear,
+      'IndexNumber': indexNumber,
+      'ParentIndexNumber': parentIndexNumber,
+      'Artists': artists,
+      'ArtistItems': artistItems?.map((artist) => artist.toJson()).toList(),
+      'Album': album,
+      'AlbumId': albumId,
+      'AlbumPrimaryImageTag': albumPrimaryImageTag,
+      'AlbumArtist': albumArtist,
+      'AlbumArtists': albumArtists?.map((artist) => artist.toJson()).toList(),
+    };
+
+    // 合并两个 JSON 对象
+    return {...baseJson, ...songJson};
+  }
 }

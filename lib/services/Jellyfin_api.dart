@@ -53,8 +53,6 @@ import '../models/SongDetailItem.dart';
     }
   }
 
-
-
   // 获取专辑列表
   static Future<AlbumResponse> getAlbumList({
     String? genreIds,
@@ -119,8 +117,10 @@ import '../models/SongDetailItem.dart';
     int? limit,
     String? userId,
     String? searchTerm,
-  }) async {
-    try {
+  }) async
+  {
+    try
+    {
       final queryParameters = {
         if (sortBy != null) 'SortBy': sortBy,
         if (sortOrder != null) 'SortOrder': sortOrder,
@@ -199,6 +199,7 @@ import '../models/SongDetailItem.dart';
      String? sortOrder,
      String includeItemTypes = 'Audio',
      bool recursive = true,
+     String? fields,
      int? startIndex,
      int? limit,
      String? searchTerm,
@@ -212,6 +213,7 @@ import '../models/SongDetailItem.dart';
          if (sortOrder != null) 'SortOrder': sortOrder,
          'IncludeItemTypes': includeItemTypes,
          'Recursive': recursive.toString(),
+         if (fields != null) 'Fields': fields,
          if (startIndex != null) 'StartIndex': startIndex.toString(),
          if (limit != null) 'Limit': limit.toString(),
          if (searchTerm != null) 'SearchTerm': searchTerm,

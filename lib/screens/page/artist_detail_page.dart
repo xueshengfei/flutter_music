@@ -49,6 +49,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> with SingleTickerPr
         sortBy: 'SortName',
         sortOrder: 'Ascending',
         includeItemTypes: 'Audio', // 确保获取的是音频类型
+        fields:'SortName,AlbumArtist,MediaSources',
         limit: 100, // 限制获取数量
       );
       return songsResult.items; // 返回歌曲列表

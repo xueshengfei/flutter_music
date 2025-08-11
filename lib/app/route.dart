@@ -31,6 +31,9 @@ class AppRoutes {
       return AlbumDetailPage(album: album);
     }),
     GetPage(name: nowPlayingPage, page: () => const NowPlayingPage()),
-    GetPage(name: aiPlayingPage, page: () => const RVCPage()),
+    GetPage(name: aiPlayingPage, page: () {
+      final path =Get.arguments as String;
+      return  RVCPage(path: path);
+  } ),
   ];
 }

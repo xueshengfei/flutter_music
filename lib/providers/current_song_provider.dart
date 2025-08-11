@@ -77,6 +77,36 @@ class CurrentSongProvider extends GetxController {
       _currentPlayingSongItem.value = null;
     }
   }
+  Future<void> playSongFromUrl(String url, String name,String Artist) async {
+    try {
+      // 停掉之前的播放
+      if (_audioPlayer.playing) {
+        await _audioPlayer.stop();
+      }
+
+      // 创建一个临时 SongItem（只填必须字段）
+      final tempSong = SongItem(
+        id: "temp_${DateTime.now().millisecondsSinceEpoch}", // 临时ID
+        name: name,
+        artists: [Artist],
+        album: '',
+        serverId: '', isFolder: false, type: '', locationType: '', mediaType: '',
+      );
+
+      // 更新当前播放的 SongItem
+      _currentPlayingSongItem.value = tempSong;
+      _currentSongLyrics = null;
+      _cachedLyricsSongId = null;
+
+      // 设置播放源并播放
+      print("直接播放音频: $name  -> $url");
+      await _audioPlayer.setUrl(url);
+      _audioPlayer.play();
+    } catch (e) {
+      print("直接播放音频时出错: $e");
+      _currentPlayingSongItem.value = null;
+    }
+  }
 
   void pauseSong() {
     _audioPlayer.pause();

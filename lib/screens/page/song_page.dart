@@ -31,9 +31,9 @@ class _SongListPageState extends State<SongListPage> {
       final songs = await JeLlyFinApi.getSongList(
         sortBy: 'SortName',
         sortOrder: 'Ascending',
-        includeItemTypes: 'Audio', // 注意：如果实际是获取音频文件，这里可能需要改为 'Audio' 或 'Song'
+        includeItemTypes: 'Audio',
         recursive: true,
-        fields: 'PrimaryImageAspectRatio,SortName',
+        fields: 'PrimaryImageAspectRatio,SortName,MediaSources',
         imageTypeLimit: 1,
         enableImageTypes: 'Primary,Backdrop,Banner,Thumb',
         startIndex: 100,

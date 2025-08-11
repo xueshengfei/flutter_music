@@ -44,7 +44,7 @@ class _AlbumListPageState extends State<AlbumListPage>
         sortOrder: 'Ascending',
         includeItemTypes: 'MusicAlbum',
         recursive: true,
-        fields: 'PrimaryImageAspectRatio,SortName,AlbumArtist',
+        fields: 'PrimaryImageAspectRatio,SortName,AlbumArtist,MediaSources',
         imageTypeLimit: 1,
         enableImageTypes: 'Primary,Backdrop,Banner,Thumb',
         startIndex: 0,

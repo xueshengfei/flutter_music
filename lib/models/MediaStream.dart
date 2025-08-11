@@ -1,38 +1,53 @@
 // 媒体流模型
 class MediaStream {
-  final String codec; // 编码格式（如mp3, aac）
-  final String timeBase; // 时间基准（如"1/44100"）
-  final String displayTitle; // 显示标题（如歌曲名）
-  final bool isInterlaced; // 是否为隔行扫描（视频相关）
-  final String? channelLayout; // 声道布局（如stereo, 5.1）
-  final int? bitRate; // 比特率（单位：bps）
-  final int? bitDepth; // 位深度（音频或视频的位深）
-  final int? channels; // 声道数（如2表示立体声）
-  final int? sampleRate; // 采样率（音频，单位：Hz）
+  final String? codec; // 编码格式 (pcm_s24le/mjpeg)
+  final String? timeBase; // 时间基准 (1/48000)
+  final String? videoRange; // 视频色彩范围 (SDR/HDR)
+  final String? videoRangeType; // 视频范围类型规范
+  final String? audioSpatialFormat; // 空间音频格式
+  final String? localizedDefault; // 本地化默认标识
+  final String? localizedExternal; // 本地化外部标识
+  final String? displayTitle; // 显示标题
+  final bool isInterlaced; // 是否隔行扫描
+  final bool? isAVC; // 是否为AVC编码
+  final String? channelLayout; // 声道布局 (stereo/5.1)
+  final int? bitRate; // 比特率 (bps)
+  final int? bitDepth; // 位深度
+  final int? channels; // 声道数量
+  final int? sampleRate; // 采样率 (Hz)
   final bool isDefault; // 是否为默认流
-  final bool isForced; // 是否为强制流（如强制字幕）
-  final String type; // 流类型（如audio, video, subtitle）
-  final int index; // 流索引（在媒体文件中的序号）
+  final bool isForced; // 是否为强制流 (如强制字幕)
+  final bool isHearingImpaired; // 是否服务于听力障碍
+  final String type; // 流类型 (Audio/Video/Lyric)
+  final int index; // 流索引序号
   final bool isExternal; // 是否为外部流
-  final bool isTextSubtitleStream; // 是否为文本字幕流
+  final bool isTextSubtitleStream; // 是否为文本字幕
   final bool supportsExternalStream; // 是否支持外部流
-  final int? level; // 编码级别（视频相关）
-  final String? colorSpace; // 颜色空间（如yuv420p）
-  final String? comment; // 备注信息
-  final int? refFrames; // 参考帧数（视频相关）
-  final int? height; // 视频高度（像素）
-  final int? width; // 视频宽度（像素）
-  final int? realFrameRate; // 真实帧率（视频，单位：fps）
-  final String? profile; // 编码配置文件（如main, high）
-  final String? aspectRatio; // 宽高比（如16:9）
-  final String? pixelFormat; // 像素格式（如yuv420p）
-
+  final int? level; // 编码级别
+  final String? colorSpace; // 色彩空间 (bt470bg)
+  final String? comment; // 附加注释
+  final int? refFrames; // 参考帧数量
+  final int? height; // 画面高度(像素)
+  final int? width; // 画面宽度(像素)
+  final double? realFrameRate; // 实际帧率
+  final double? referenceFrameRate; // 参考帧率 (新增字段)
+  final String? profile; // 编码配置档 (Baseline)
+  final String? aspectRatio; // 宽高比 (16:9)
+  final String? pixelFormat; // 像素格式 (yuvj420p)
+  final bool? isAnamorphic; // 是否变形格式 (新增字段)
+  final String? path; // 外部文件路径 (新增字段)
 
   MediaStream({
-    required this.codec,
-    required this.timeBase,
-    required this.displayTitle,
+    this.codec,
+    this.timeBase,
+    required this.videoRange,  // 新增字段
+    required this.videoRangeType,  // 新增字段
+    required this.audioSpatialFormat,  // 新增字段
+    this.localizedDefault,  // 新增字段
+    this.localizedExternal,  // 新增字段
+    this.displayTitle,
     required this.isInterlaced,
+    this.isAVC,  // 新增字段
     this.channelLayout,
     this.bitRate,
     this.bitDepth,
@@ -40,6 +55,7 @@ class MediaStream {
     this.sampleRate,
     required this.isDefault,
     required this.isForced,
+    required this.isHearingImpaired,  // 新增字段
     required this.type,
     required this.index,
     required this.isExternal,
@@ -52,17 +68,26 @@ class MediaStream {
     this.height,
     this.width,
     this.realFrameRate,
+    this.referenceFrameRate,  // 新增字段
     this.profile,
     this.aspectRatio,
     this.pixelFormat,
+    this.isAnamorphic,  // 新增字段
+    this.path,  // 新增字段
   });
 
   factory MediaStream.fromJson(Map<String, dynamic> json) {
     return MediaStream(
       codec: json['Codec'],
       timeBase: json['TimeBase'],
+      videoRange: json['VideoRange'] ?? 'Unknown',  // 新增字段
+      videoRangeType: json['VideoRangeType'] ?? 'Unknown',  // 新增字段
+      audioSpatialFormat: json['AudioSpatialFormat'] ?? 'None',  // 新增字段
+      localizedDefault: json['LocalizedDefault'],  // 新增字段
+      localizedExternal: json['LocalizedExternal'],  // 新增字段
       displayTitle: json['DisplayTitle'],
       isInterlaced: json['IsInterlaced'] ?? false,
+      isAVC: json['IsAVC'],  // 新增字段
       channelLayout: json['ChannelLayout'],
       bitRate: json['BitRate'],
       bitDepth: json['BitDepth'],
@@ -70,6 +95,7 @@ class MediaStream {
       sampleRate: json['SampleRate'],
       isDefault: json['IsDefault'] ?? false,
       isForced: json['IsForced'] ?? false,
+      isHearingImpaired: json['IsHearingImpaired'] ?? false,  // 新增字段
       type: json['Type'],
       index: json['Index'],
       isExternal: json['IsExternal'] ?? false,
@@ -81,10 +107,13 @@ class MediaStream {
       refFrames: json['RefFrames'],
       height: json['Height'],
       width: json['Width'],
-      realFrameRate: json['RealFrameRate'],
+      realFrameRate: json['RealFrameRate']?.toDouble(),
+      referenceFrameRate: json['ReferenceFrameRate']?.toDouble(),  // 新增字段
       profile: json['Profile'],
       aspectRatio: json['AspectRatio'],
       pixelFormat: json['PixelFormat'],
+      isAnamorphic: json['IsAnamorphic'],  // 新增字段
+      path: json['Path'],  // 新增字段
     );
   }
 
@@ -92,8 +121,14 @@ class MediaStream {
     return {
       'Codec': codec,
       'TimeBase': timeBase,
+      'VideoRange': videoRange,  // 新增字段
+      'VideoRangeType': videoRangeType,  // 新增字段
+      'AudioSpatialFormat': audioSpatialFormat,  // 新增字段
+      'LocalizedDefault': localizedDefault,  // 新增字段
+      'LocalizedExternal': localizedExternal,  // 新增字段
       'DisplayTitle': displayTitle,
       'IsInterlaced': isInterlaced,
+      'IsAVC': isAVC,  // 新增字段
       'ChannelLayout': channelLayout,
       'BitRate': bitRate,
       'BitDepth': bitDepth,
@@ -101,6 +136,7 @@ class MediaStream {
       'SampleRate': sampleRate,
       'IsDefault': isDefault,
       'IsForced': isForced,
+      'IsHearingImpaired': isHearingImpaired,  // 新增字段
       'Type': type,
       'Index': index,
       'IsExternal': isExternal,
@@ -113,9 +149,12 @@ class MediaStream {
       'Height': height,
       'Width': width,
       'RealFrameRate': realFrameRate,
+      'ReferenceFrameRate': referenceFrameRate,  // 新增字段
       'Profile': profile,
       'AspectRatio': aspectRatio,
       'PixelFormat': pixelFormat,
+      'IsAnamorphic': isAnamorphic,  // 新增字段
+      'Path': path,  // 新增字段
     };
   }
 }

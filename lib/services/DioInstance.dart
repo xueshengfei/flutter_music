@@ -26,8 +26,8 @@ class DioClient {
 
       LogInterceptor(
         request: true,         // 打印请求（会包含 URL）
-        requestHeader: true,   // 打印请求头
-        requestBody: true,     // 打印请求体
+        requestHeader: false,   // 打印请求头
+        requestBody: false,     // 打印请求体
         responseHeader: true,  // 打印响应头
        // responseBody: true,    // 打印响应体
         error: true,           // 打印错误信息

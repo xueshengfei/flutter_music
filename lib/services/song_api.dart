@@ -10,12 +10,17 @@ class SongApi{
   static Future<SongDetailItem> getSongDetailItem(String id) async {
     try {
       final response = await DioClient.dio1.get("/Items/$id");
+     // print(response.data);
       return SongDetailItem.fromJson(response.data);
     } catch (e) {
       throw Exception('Failed to fetch song item: $e');
     }
   }
-
+  // 获取歌曲在服务器的路径
+  static Future<String> getSongMediaPath(String id) async{
+      final data = await getSongDetailItem(id);
+      return data.path;
+  }
 
   // stream 歌曲播放链接
   static getSongSteam(String id){

@@ -42,7 +42,7 @@ class _ArtistListPageState extends State<ArtistListPage>
         sortBy: 'SortName',
         sortOrder: 'Ascending',
         recursive: true,
-        fields: 'PrimaryImageAspectRatio,SortName,AlbumArtist',
+        fields: 'PrimaryImageAspectRatio,SortName,AlbumArtist,MediaSources',
         imageTypeLimit: 1,
         enableImageTypes: 'Primary,Backdrop,Banner,Thumb',
         startIndex: startIndex,
