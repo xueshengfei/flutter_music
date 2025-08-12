@@ -2,6 +2,7 @@
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
+import '../models/db_song.dart';
 import '../models/favorite_item.dart';
 import '../models/history_item.dart';
 
@@ -102,7 +103,104 @@ class DbHelper {
 
   // 歌曲相关操作（保持不变）
   // ... [之前的所有歌曲操作方法] ...
+// 歌曲相关操作
 
+  Future<int> insertSong(DbSong song) async {
+    final db = await database;
+    return await db.insert(
+      'songs',
+      song.toMap(),
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<DbSong>> getAllSongs() async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query('songs');
+    return List.generate(maps.length, (i) => DbSong.fromMap(maps[i]));
+  }
+
+  Future<DbSong?> getSongById(String id) async {
+    final db = await database;
+    final List<Map<String, dynamic>> maps = await db.query(
+      'songs',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+
+    if (maps.isNotEmpty) {
+      return DbSong.fromMap(maps.first);
+    }
+    return null;
+  }
+
+  Future<int> updateSong(DbSong song) async {
+    final db = await database;
+    return await db.update(
+      'songs',
+      song.toMap(),
+      where: 'id = ?',
+      whereArgs: [song.id],
+    );
+  }
+
+  Future<int> deleteSong(String id) async {
+    final db = await database;
+    return await db.delete(
+      'songs',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<int> clearAllSongs() async {
+    final db = await database;
+    return await db.delete('songs');
+  }
+
+  // 其他通用方法
+
+  Future<int> insert(String table, Map<String, dynamic> data) async {
+    final db = await database;
+    return await db.insert(
+      table,
+      data,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<List<Map<String, dynamic>>> query(String table, {String? where, List<dynamic>? whereArgs}) async {
+    final db = await database;
+    return await db.query(
+      table,
+      where: where,
+      whereArgs: whereArgs,
+    );
+  }
+
+  Future<int> update(String table, Map<String, dynamic> data, {required String where, List<dynamic>? whereArgs}) async {
+    final db = await database;
+    return await db.update(
+      table,
+      data,
+      where: where,
+      whereArgs: whereArgs,
+    );
+  }
+
+  Future<int> delete(String table, {required String where, List<dynamic>? whereArgs}) async {
+    final db = await database;
+    return await db.delete(
+      table,
+      where: where,
+      whereArgs: whereArgs,
+    );
+  }
+
+  Future<void> close() async {
+    final db = await database;
+    await db.close();
+  }
   // ========== 历史记录相关操作 ==========
 
   // 添加或更新历史记录
@@ -225,11 +323,5 @@ class DbHelper {
     );
   }
 
-  // 其他通用方法（保持不变）
-  // ... [之前的通用操作方法] ...
 
-  Future<void> close() async {
-    final db = await database;
-    await db.close();
-  }
 }

@@ -3,7 +3,9 @@ import 'package:flutter/material.dart'; // 保持导入，但不再用于 Change
 import 'package:get/get.dart'; // 导入 GetX
 import 'package:just_audio_ohos/just_audio_ohos.dart';
 import 'package:ohos_music/models/SongItem.dart';
+import '../database/dp_helper.dart';
 import '../models/SongLyrics.dart';
+import '../models/db_song.dart';
 import '../services/song_api.dart';
 
 // 将 with ChangeNotifier 替换为 extends GetxController
@@ -13,7 +15,7 @@ class CurrentSongProvider extends GetxController {
   final Rxn<SongItem> _currentPlayingSongItem = Rxn<SongItem>();
   List<LyricLine>? _currentSongLyrics;
   String? _cachedLyricsSongId;
-
+  final dbHelper = DbHelper(); // 数据库
   // 响应式变量的 Getter
   AudioPlayer get audioPlayer => _audioPlayer;
   SongItem? get currentPlayingSongItem => _currentPlayingSongItem.value;
@@ -23,6 +25,7 @@ class CurrentSongProvider extends GetxController {
   void onInit() {
     _initPlayerListeners();
     super.onInit();
+
   }
 
   // 获取当前播放歌曲的歌词
@@ -58,7 +61,11 @@ class CurrentSongProvider extends GetxController {
     _currentSongLyrics = null;
     _cachedLyricsSongId = null;
     // 响应式变量的更新会自动触发 UI 刷新，无需手动调用 notifyListeners()。
-    // 这就是 GetX 响应式状态管理的核心优势。
+
+    // 保存歌曲到数据库
+    await dbHelper.insertSong(DbSong.fromSongItem(songItem));
+    // 添加到历史记录
+    await dbHelper.addToHistory(songItem.id);
 
     try {
       print("正在为歌曲 '${songItem.name}' (ID: ${songItem.id}) 获取播放链接...");

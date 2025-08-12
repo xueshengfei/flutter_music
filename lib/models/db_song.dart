@@ -15,13 +15,14 @@ class DbSong {
   factory DbSong.fromSongItem(SongItem songItem) {
     return DbSong(
       id: songItem.id,
-      context: songItem.toJson().toString(),
+      context: jsonEncode(songItem.toJson()), // ✅ 生成合法 JSON
     );
   }
 
   SongItem toSongItem() {
-    return SongItem.fromJson(json.decode(context));
+    return SongItem.fromJson(jsonDecode(context));
   }
+
 
   Map<String, dynamic> toMap() {
     return {
