@@ -1,11 +1,62 @@
 
 import 'package:ohos_music/models/SongLyrics.dart';
 
+import '../Response/SongResponse.dart';
 import '../constants/ApiConstants.dart';
 import '../models/SongDetailItem.dart';
 import 'DioInstance.dart';
 
 class SongApi{
+  // 搜索歌曲，返回一个列表
+  static Future<SongResponse> searchSongList({
+    String? searchTerm,
+    String? includeItemTypes = 'Music', // 改为Music以匹配示例URL
+    bool recursive = true,
+    String? fields = 'PrimaryImageAspectRatio,SortName,MediaSources', // 默认字段
+    int? imageTypeLimit,
+    String? enableImageTypes,
+    int? startIndex,
+    int? limit,
+    bool? isFavorite,
+    String? years,
+    String? sortBy,
+    String? sortOrder,
+  }) async {
+    try {
+      // 构建查询参数
+      final queryParameters = {
+        if (searchTerm != null) 'SearchTerm': searchTerm,
+        'IncludeItemTypes': includeItemTypes,
+        'Recursive': recursive.toString(),
+        if (fields != null) 'Fields': fields,
+        if (imageTypeLimit != null) 'ImageTypeLimit': imageTypeLimit.toString(),
+        if (enableImageTypes != null) 'EnableImageTypes': enableImageTypes,
+        if (startIndex != null) 'StartIndex': startIndex.toString(),
+        if (limit != null) 'Limit': limit.toString(),
+        if (isFavorite != null) 'IsFavorite': isFavorite.toString(),
+        if (years != null) 'Years': years,
+        if (sortBy != null) 'SortBy': sortBy,
+        if (sortOrder != null) 'SortOrder': sortOrder,
+      };
+
+      // 打印请求URL用于调试
+      final dio = DioClient.getDio2();
+      // 发送请求
+      final response = await dio.get(
+        "/Items",
+        queryParameters: queryParameters,
+      );
+
+      // 打印响应数据用于调试
+      print('📦 Search Song Response Data: ${response.data}');
+      return SongResponse.fromJson(response.data);
+    } catch (e) {
+      print('❌ Error searching songs: $e');
+      throw Exception('Failed to search songs: $e');
+    }
+  }
+
+
   // 获取歌曲详细信息
   static Future<SongDetailItem> getSongDetailItem(String id) async {
     try {
