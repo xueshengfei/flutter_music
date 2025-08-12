@@ -106,6 +106,7 @@ import '../models/SongDetailItem.dart';
     }
   }
   // 获取歌手列表
+
   static Future<ArtistResponse> getArtistList({
     String? sortBy,
     String? sortOrder,
@@ -116,11 +117,9 @@ import '../models/SongDetailItem.dart';
     int? startIndex,
     int? limit,
     String? userId,
-    String? searchTerm,
-  }) async
-  {
-    try
-    {
+    String? nameStartsWith, // Add this parameter
+  }) async {
+    try {
       final queryParameters = {
         if (sortBy != null) 'SortBy': sortBy,
         if (sortOrder != null) 'SortOrder': sortOrder,
@@ -131,10 +130,9 @@ import '../models/SongDetailItem.dart';
         if (startIndex != null) 'StartIndex': startIndex.toString(),
         if (limit != null) 'Limit': limit.toString(),
         if (userId != null) 'userId': userId,
-        if (searchTerm != null) 'SearchTerm': searchTerm,
+        if (nameStartsWith != null) 'NameStartsWith': nameStartsWith, // Add this
       };
 
-      // 打印请求的完整 URL（方便调试）
       final dio = DioClient.getDio2();
       final uri = dio.options.baseUrl + "/Artists" +
           (queryParameters.isNotEmpty ? '?' : '') +
@@ -146,12 +144,10 @@ import '../models/SongDetailItem.dart';
         queryParameters: queryParameters,
       );
 
-      // 打印完整的响应数据
       print('📦 Raw Response Data: ${response.data}');
 
       return ArtistResponse.fromJson(response.data);
     } catch (e) {
-      // 打印错误详情
       print('❌ Error fetching artist list: $e');
       throw Exception('Failed to fetch artist list: $e');
     }
