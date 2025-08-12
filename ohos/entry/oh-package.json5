@@ -8,6 +8,7 @@
   "dependencies": {
     "audio_session": "file:../har/audio_session.har",
     "path_provider_ohos": "file:../har/path_provider_ohos.har",
-    "just_audio_ohos": "file:../har/just_audio_ohos.har"
+    "just_audio_ohos": "file:../har/just_audio_ohos.har",
+    "sqflite": "file:../har/sqflite.har"
   }
 }

@@ -655,6 +655,24 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "7.0.0"
+  sqflite:
+    dependency: "direct main"
+    description:
+      path: sqflite
+      ref: HEAD
+      resolved-ref: "8c8971886957e6b1b0761507cc048b01f3a6cc15"
+      url: "https://gitcode.com/openharmony-sig/flutter_sqflite.git"
+    source: git
+    version: "2.2.8+3"
+  sqflite_common:
+    dependency: transitive
+    description:
+      path: sqflite_common
+      ref: HEAD
+      resolved-ref: "8c8971886957e6b1b0761507cc048b01f3a6cc15"
+      url: "https://gitcode.com/openharmony-sig/flutter_sqflite.git"
+    source: git
+    version: "2.4.5+1"
   stack_trace:
     dependency: transitive
     description:
@@ -687,6 +705,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.2.0"
+  synchronized:
+    dependency: transitive
+    description:
+      name: synchronized
+      sha256: "539ef412b170d65ecdafd780f924e5be3f60032a1128df156adad6c5b373d558"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "3.1.0+1"
   term_glyph:
     dependency: transitive
     description:
