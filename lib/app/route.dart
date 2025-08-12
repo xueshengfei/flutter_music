@@ -6,6 +6,7 @@ import 'package:ohos_music/screens/song_detail_screen.dart';
 import 'package:ohos_music/screens/page/Artist_Detail_Page.dart';
 import 'package:ohos_music/models/ArtistItem.dart';
 import '../screens/page/Album_detail_page.dart';
+import '../screens/page/favorite_page.dart';
 import '../screens/page/history_page.dart';
 import '../screens/page/now_playing_page.dart';
 import '../screens/page/rvc_page.dart';
@@ -18,6 +19,7 @@ class AppRoutes {
   static const String nowPlayingPage = '/nowPlaying';
   static const String aiPlayingPage = '/aiSing';
   static const String historyPage = '/historyPage';
+  static const String favoritePage = '/favoritePage';
 
   // 定义 GetPage 列表
   static final routes = [
@@ -40,6 +42,10 @@ class AppRoutes {
     GetPage(
       name: AppRoutes.historyPage,
       page: () => const HistoryPage(),
+    ),
+    GetPage(
+        name: AppRoutes.favoritePage,
+        page:() => const FavoritesPage(),
     ),
   ];
 }

@@ -19,6 +19,7 @@ class CurrentSongProvider extends GetxController {
   // 响应式变量的 Getter
   AudioPlayer get audioPlayer => _audioPlayer;
   SongItem? get currentPlayingSongItem => _currentPlayingSongItem.value;
+  Rxn<SongItem> get currentPlayingSong => _currentPlayingSongItem;
 
   // 使用 onInit 生命周期方法替代构造函数中的监听初始化
   @override

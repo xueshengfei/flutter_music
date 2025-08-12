@@ -1,16 +1,17 @@
 import 'dart:convert';
-import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // 导入 GetX 库
 import 'package:just_audio_ohos/just_audio_ohos.dart';
 import 'package:ohos_music/constants/ApiConstants.dart';
 import 'package:ohos_music/models/SongItem.dart';
 import 'package:ohos_music/providers/current_song_provider.dart';
-import 'package:ohos_music/services/Jellyfin_api.dart';
-import 'package:ohos_music/services/song_api.dart';
 import 'package:ohos_music/widgets/seek_bar.dart';
 import 'package:rxdart/rxdart.dart' as rxdart; // <--- 添加别名
 import 'package:ohos_music/widgets/lyrics_content.dart';
+
+import '../../database/dp_helper.dart';
+import '../../models/favorite_item.dart';
 
 class NowPlayingPage extends StatefulWidget {
   static const String routeName = '/now_playing';
@@ -24,9 +25,33 @@ class NowPlayingPage extends StatefulWidget {
 class _NowPlayingPageState extends State<NowPlayingPage> with SingleTickerProviderStateMixin {
   late AnimationController _rotationController;
   bool _showLyrics = false;
+  bool isFavoriteSong = false;
+  final DbHelper _dbHelper = DbHelper();
 
   // 获取 CurrentSongProvider 的实例
   final CurrentSongProvider currentSongProvider = Get.find<CurrentSongProvider>();
+  Future<void> toggleFavorite(String songId) async {
+    bool favorite = await _dbHelper.isFavorite(songId);
+    if (favorite) {
+      await _dbHelper.removeFromFavorites(songId);
+      print("取消收藏: $songId");
+    } else {
+      await _dbHelper.addToFavorites(songId);
+      print("添加收藏: $songId");
+    }
+    // 更新UI
+    setState(() {
+      isFavoriteSong = !favorite;
+    });
+  }
+
+
+  Future<void> checkFavorite(String songId) async {
+    bool favorite = await _dbHelper.isFavorite(songId);
+    setState(() {
+      isFavoriteSong = favorite;
+    });
+  }
 
   @override
   void initState() {
@@ -36,7 +61,14 @@ class _NowPlayingPageState extends State<NowPlayingPage> with SingleTickerProvid
       duration: const Duration(seconds: 10),
     )..repeat();
 
-    // 使用 GetX 控制器中的 audioPlayer 实例来订阅流
+    // 当播放歌曲变化时，更新收藏状态
+    ever(currentSongProvider.currentPlayingSong, (SongItem? song) {
+      if (song != null) {
+        checkFavorite(song.id);
+      }
+    });
+
+    // 订阅播放状态控制唱片转动
     currentSongProvider.audioPlayer.playerStateStream.listen((playerState) {
       if (playerState.playing) {
         _rotationController.repeat();
@@ -45,6 +77,7 @@ class _NowPlayingPageState extends State<NowPlayingPage> with SingleTickerProvid
       }
     });
   }
+
 
   @override
   void dispose() {
@@ -186,13 +219,20 @@ class _NowPlayingPageState extends State<NowPlayingPage> with SingleTickerProvid
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  IconButton(
-                    icon: const Icon(Icons.favorite_border, size: 30),
-                    color: Colors.grey,
-                    onPressed: () {
-                      print('点击收藏按钮');
-                    },
-                  ),
+            IconButton(
+        icon: Icon(
+        isFavoriteSong ? Icons.favorite : Icons.favorite_border,
+        size: 30,
+        ),
+        color: isFavoriteSong ? Colors.red : Colors.grey,
+        onPressed: () {
+        final SongItem? currentSong = currentSongProvider.currentPlayingSongItem;
+        if (currentSong != null) {
+        toggleFavorite(currentSong.id);
+        }
+        },
+        ),
+
                    ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       padding: EdgeInsets.symmetric(horizontal: 30, vertical: 15),

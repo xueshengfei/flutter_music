@@ -34,8 +34,8 @@ class MyScreen extends StatelessWidget {
                     icon: Icons.favorite_border,
                     title: '我的收藏',
                     onTap: () {
-                      // TODO: 实现收藏功能
-                      Get.snackbar('提示', '收藏功能即将上线');
+                      Get.toNamed(AppRoutes.favoritePage);
+
                     },
                   ),
 
