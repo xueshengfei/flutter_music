@@ -24,6 +24,21 @@
     - 音色调节（音高、音色强度）
 
 ------
+##  **界面展示**
+## 应用截图
+
+<p float="left">
+  <img src="Image/flutter_03.png" width="45%" alt="Flutter 03" />
+  <img src="Image/flutter_04.png" width="45%" alt="Flutter 04" /> 
+  <br>
+  <img src="Image/flutter_05.png" width="45%" alt="Flutter 05" />
+  <img src="Image/flutter_06.png" width="45%" alt="Flutter 06" /> 
+  <br>
+  <img src="Image/flutter_07.png" width="45%" alt="Flutter 07" />
+  <img src="Image/flutter_08.png" width="45%" alt="Flutter 08" />
+  <br>
+  <img src="Image/flutter_09.png" width="45%" alt="Flutter 09" />
+</p> 
 
 ##  **技术实现**
 
