@@ -3,7 +3,7 @@ class ApiConstants {
   static const String appName = 'MyMusicApp';
   static const String Token = "fbb73e1ab5d8450f843f67112cb3240a";
  // static  const String baseIPV4= "localhost";
-  static  const String baseIPV4= "192.168.0.14";
+  static  const String baseIPV4= "192.168.68.137";
   static const String RVC_POST ="9527";
   static  const String  JELLYFIN_BASE_URL= "http://" + ApiConstants.baseIPV4 + ":8096";
   static  const String  RVC_URL= "http://" + ApiConstants.baseIPV4 + ":" +ApiConstants.RVC_POST;

@@ -1,7 +1,7 @@
 
 import 'package:ohos_music/models/SongLyrics.dart';
 
-import '../Response/SongResponse.dart';
+import '../providers/Response/SongResponse.dart';
 import '../constants/ApiConstants.dart';
 import '../models/SongDetailItem.dart';
 import 'DioInstance.dart';

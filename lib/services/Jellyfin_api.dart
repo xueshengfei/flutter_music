@@ -2,9 +2,9 @@
 import 'package:dio/dio.dart';
 import 'package:ohos_music/services/DioInstance.dart';
 
-import '../Response/AlbumResponse.dart';
-import '../Response/ArtistResponse.dart';
-import '../Response/SongResponse.dart';
+import '../providers/Response/AlbumResponse.dart';
+import '../providers/Response/ArtistResponse.dart';
+import '../providers/Response/SongResponse.dart';
 import '../constants/ApiConstants.dart';
 import '../models/AlbumDetailItem.dart';
 import '../models/SongDetailItem.dart';

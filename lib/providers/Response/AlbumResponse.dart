@@ -1,4 +1,4 @@
-import '../models/AlbumItem.dart';
+import '../../models/AlbumItem.dart';
 
 class AlbumResponse {
   final List<AlbumItem> items; // 专辑列表

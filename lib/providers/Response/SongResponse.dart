@@ -1,4 +1,4 @@
-import '../models/SongItem.dart';
+import '../../models/SongItem.dart';
 
 class SongResponse {
   final List<SongItem> items; // 歌曲列表

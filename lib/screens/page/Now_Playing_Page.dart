@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart'; // 导入 GetX 库
-import 'package:just_audio_ohos/just_audio_ohos.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:ohos_music/constants/ApiConstants.dart';
 import 'package:ohos_music/models/SongItem.dart';
 import 'package:ohos_music/providers/current_song_provider.dart';

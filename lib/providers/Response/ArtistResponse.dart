@@ -3,7 +3,7 @@
 
 
 
-import '../models/ArtistItem.dart';
+import '../../models/ArtistItem.dart';
 
 class ArtistResponse {
   final List<ArtistItem> items; // 艺术家列表

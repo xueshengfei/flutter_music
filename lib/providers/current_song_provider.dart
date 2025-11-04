@@ -1,7 +1,7 @@
 // lib/providers/current_song_provider.dart
 import 'package:flutter/material.dart'; // 保持导入，但不再用于 ChangeNotifier
 import 'package:get/get.dart'; // 导入 GetX
-import 'package:just_audio_ohos/just_audio_ohos.dart';
+import 'package:just_audio/just_audio.dart';
 import 'package:ohos_music/models/SongItem.dart';
 import '../database/dp_helper.dart';
 import '../models/SongLyrics.dart';

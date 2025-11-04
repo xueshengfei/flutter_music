@@ -25,7 +25,6 @@
 
 ------
 ##  **界面展示**
-## 应用截图
 
 <p float="left">
   <img src="Image/flutter_03.png" width="45%" alt="Flutter 03" />
@@ -39,6 +38,23 @@
   <br>
   <img src="Image/flutter_09.png" width="45%" alt="Flutter 09" />
 </p> 
+
+
+## 音频演示
+
+以下是项目中使用的音频示例，点击播放按钮即可试听：
+
+### 1. 蒲公英的约定 - 原版
+<audio controls>
+  <source src="audio/蒲公英的约定.wav" type="audio/wav">
+  您的浏览器不支持 WAV 音频格式。
+</audio>
+
+### 2. 蒲公英的约定 - 奶龙版
+<audio controls>
+  <source src="audio/蒲公英的约定-奶龙.wav" type="audio/wav">
+  您的浏览器不支持 WAV 音频格式。
+</audio>
 
 ##  **技术实现**
 

@@ -2,7 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:ohos_music/Response/ArtistResponse.dart';
+import 'package:ohos_music/providers/Response/ArtistResponse.dart';
 import 'package:ohos_music/constants/ApiConstants.dart'; // 确保 API 常量导入路径正确
 import 'package:ohos_music/models/ArtistDetailItem.dart';
 import 'package:ohos_music/models/base.dart';
