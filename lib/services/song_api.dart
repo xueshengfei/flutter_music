@@ -75,7 +75,9 @@ class SongApi{
 
   // stream 歌曲播放链接
   static getSongSteam(String id){
-      return  ApiConstants.JELLYFIN_BASE_URL +"/Audio/${id}/stream?Static=true";
+      String SongSteamUrl =  ApiConstants.JELLYFIN_BASE_URL +"/Audio/${id}/stream?Static=true";
+      print("歌曲播放链接:$SongSteamUrl");
+      return SongSteamUrl;
   }
 
   // 获取歌曲歌词
@@ -86,7 +88,7 @@ class SongApi{
       final response = await DioClient.getDio2().get("/Audio/$songId/Lyrics");
       // 检查返回数据结构，根据您的示例，歌词在一个名为 "Lyrics" 的列表中
       final List<dynamic> lyricsJson = response.data['Lyrics'] as List<dynamic>;
-      print("原始歌词响应数据: ${response.data}"); // <<< 添加这行
+      print("原始歌词响应数据:"); // <<< 添加这行
       return lyricsJson.map((json) => LyricLine.fromJson(json)).toList();
     } catch (e) {
       print("获取歌曲 $songId 歌词失败: $e");

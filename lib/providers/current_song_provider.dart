@@ -77,7 +77,7 @@ class CurrentSongProvider extends GetxController {
         await _audioPlayer.setUrl(mediaUrl);
         _audioPlayer.play();
       } else {
-        print("错误: 无法为歌曲 '${songItem.name}' 获取有效的播放URL。");
+        print("错误: 无法为歌曲 '${songItem.name+ songItem.id}' 获取有效的播放URL。");
         _currentPlayingSongItem.value = null;
       }
     } catch (e) {
